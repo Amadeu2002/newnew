@@ -1,0 +1,1320 @@
+<!DOCTYPE html>
+<html lang="pt-BR"
+    style="--bg: #d2901e; --bg2: #1a1308; --gold: #ff0a74; --gold2: #f2cc6e; --cream: #f5ead8; --accent: #ee7163;">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Feliz Aniversário Mãe</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&amp;family=Josefin+Sans:wght@300;400;600&amp;display=swap"
+        rel="stylesheet">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <style>
+        /* ====== EDIT THESE VARIABLES TO CHANGE COLORS ====== */
+        :root {
+            --bg: #d2901e;
+            --bg2: #1a1308;
+            --gold: #ff0a74;
+            --gold2: #f2cc6e;
+            --cream: #f5ead8;
+            --accent: #ee7163;
+        }
+
+        /* ====== RESET & BASE ====== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Josefin Sans', sans-serif;
+            background: var(--bg);
+            color: var(--cream);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        /* ====== ANIMATED BACKGROUND ====== */
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            background:
+                radial-gradient(ellipse 80% 50% at 20% 0%, rgba(212, 168, 67, .12) 0%, transparent 60%),
+                radial-gradient(ellipse 60% 40% at 80% 100%, rgba(192, 57, 43, .08) 0%, transparent 60%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ====== PARTICLES ====== */
+        #particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .p {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0;
+            animation: rise linear infinite;
+        }
+
+        @keyframes rise {
+            0% {
+                opacity: 0;
+                transform: translateY(0) scale(1) rotate(0deg);
+            }
+
+            15% {
+                opacity: .9;
+            }
+
+            85% {
+                opacity: .4;
+            }
+
+            100% {
+                opacity: 0;
+                transform: translateY(-110vh) scale(.3) rotate(180deg);
+            }
+        }
+
+        /* ====== HEADER ====== */
+        .hero {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 80px 24px 40px;
+            overflow: hidden;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 11px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            padding: 6px 20px;
+            border-radius: 2px;
+            margin-bottom: 28px;
+            animation: fadeDown .8s ease both;
+        }
+
+        @keyframes fadeDown {
+            from {
+                opacity: 0;
+                transform: translateY(-16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        .hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(3rem, 8vw, 7rem);
+            font-weight: 700;
+            line-height: .95;
+            color: var(--gold2);
+            text-shadow: 0 0 60px rgba(212, 168, 67, .3);
+            animation: fadeDown .9s .1s ease both;
+            margin-bottom: 16px;
+        }
+
+        .hero h1 em {
+            display: block;
+            font-style: italic;
+            color: var(--cream);
+            font-size: .65em;
+            letter-spacing: 2px;
+        }
+
+        .hero-sub {
+            font-size: clamp(.8rem, 2vw, 1rem);
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--muted);
+            animation: fadeDown .9s .2s ease both;
+            margin-bottom: 32px;
+        }
+
+        .candles {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            font-size: 32px;
+            animation: fadeIn 1s .4s ease both;
+            margin-bottom: 8px;
+        }
+
+        .candle {
+            display: inline-block;
+            animation: flicker 2s ease-in-out infinite;
+        }
+
+        .candle:nth-child(2) {
+            animation-delay: .4s;
+            font-size: 42px;
+        }
+
+        .candle:nth-child(3) {
+            animation-delay: .8s;
+        }
+
+        @keyframes flicker {
+
+            0%,
+            100% {
+                filter: drop-shadow(0 0 6px gold) brightness(1);
+            }
+
+            50% {
+                filter: drop-shadow(0 0 18px gold) brightness(1.2);
+            }
+        }
+
+        /* ====== DIVIDER ====== */
+        .div {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            max-width: 600px;
+            margin: 32px auto;
+            padding: 0 24px;
+            position: relative;
+            z-index: 10;
+        }
+
+        .div::before,
+        .div::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--gold), transparent);
+        }
+
+        .div-icon {
+            color: var(--gold);
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        /* ====== SECTION LABEL ====== */
+        .sec-label {
+            text-align: center;
+            font-size: 10px;
+            letter-spacing: 5px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 10;
+        }
+
+        /* ====== PHOTO ====== */
+        .photo-wrap {
+            position: relative;
+            z-index: 10;
+            max-width: 700px;
+            margin: 0 auto 0;
+            padding: 0 24px;
+        }
+
+        .photo-frame {
+            position: relative;
+            border: 2px solid var(--gold);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow:
+                0 0 0 6px var(--bg2),
+                0 0 0 7px var(--border),
+                0 30px 80px rgba(0, 0, 0, .7),
+                0 0 60px rgba(212, 168, 67, .2);
+            transition: transform .4s ease, box-shadow .4s ease;
+        }
+
+        .photo-frame:hover {
+            transform: translateY(-4px);
+            box-shadow:
+                0 0 0 6px var(--bg2),
+                0 0 0 7px var(--gold),
+                0 40px 100px rgba(0, 0, 0, .8),
+                0 0 80px rgba(212, 168, 67, .35);
+        }
+
+        .photo-frame img {
+            width: 100%;
+            display: block;
+        }
+
+        .photo-caption {
+            text-align: center;
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 1.1rem;
+            color: var(--gold2);
+            margin-top: 18px;
+            letter-spacing: 1px;
+        }
+
+        /* ====== VIDEO ====== */
+        .video-wrap {
+            position: relative;
+            z-index: 10;
+            max-width: 760px;
+            margin: 0 auto;
+            padding: 0 24px;
+            display: none;
+        }
+
+        .video-frame {
+            border: 2px solid var(--gold);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 0 0 6px var(--bg2), 0 0 0 7px var(--border), 0 30px 80px rgba(0, 0, 0, .7);
+        }
+
+        .video-frame video,
+        .video-frame iframe {
+            width: 100%;
+            display: block;
+            max-height: 440px;
+            background: #000;
+            border: none;
+        }
+
+        /* ====== MESSAGE ====== */
+        .msg-wrap {
+            position: relative;
+            z-index: 10;
+            max-width: 680px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .msg-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 50px 48px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .msg-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(ellipse at center top, rgba(212, 168, 67, .06) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .quote {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 80px;
+            line-height: .6;
+            color: var(--gold);
+            opacity: .4;
+            display: block;
+            margin-bottom: 12px;
+        }
+
+        .msg-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+            font-style: italic;
+            line-height: 1.9;
+            color: var(--cream);
+            position: relative;
+            z-index: 1;
+        }
+
+        .msg-sig {
+            margin-top: 28px;
+            font-size: .85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--gold);
+            position: relative;
+            z-index: 1;
+        }
+
+        /* ====== PLAYER ====== */
+        .player-wrap {
+            position: relative;
+            z-index: 10;
+            max-width: 560px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        .player-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 32px 36px;
+            text-align: center;
+        }
+
+        .player-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            color: var(--gold2);
+            margin-bottom: 6px;
+        }
+
+        .player-sub {
+            font-size: .8rem;
+            letter-spacing: 3px;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 20px;
+        }
+
+        audio {
+            width: 100%;
+            outline: none;
+            border-radius: 4px;
+        }
+
+        /* ====== QR ====== */
+        .qr-wrap {
+            position: relative;
+            z-index: 10;
+            max-width: 480px;
+            margin: 0 auto;
+            padding: 0 24px;
+            text-align: center;
+        }
+
+        .qr-card {
+            background: var(--bg2);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 36px;
+        }
+
+        .qr-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--gold2);
+            margin-bottom: 8px;
+        }
+
+        .qr-card p {
+            font-size: .8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 22px;
+        }
+
+        #qrcode {
+            display: inline-block;
+            background: #fff;
+            padding: 10px;
+            border-radius: 4px;
+        }
+
+        #qr-link {
+            margin-top: 14px;
+            font-size: 11px;
+            color: var(--border);
+            word-break: break-all;
+        }
+
+        .share-btn {
+            background: linear-gradient(135deg, var(--gold), #a07830);
+            color: var(--bg);
+            border: none;
+            border-radius: 3px;
+            padding: 11px 28px;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: .8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 18px;
+            transition: opacity .2s, transform .15s;
+        }
+
+        .share-btn:hover {
+            opacity: .88;
+            transform: translateY(-2px);
+        }
+
+        /* ====== FOOTER ====== */
+        footer {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 40px 24px 60px;
+            font-size: .75rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: var(--border);
+        }
+
+        /* ====== ADMIN ====== */
+        #admin-btn {
+            position: fixed;
+            bottom: 22px;
+            right: 22px;
+            z-index: 9999;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--bg2);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            font-size: 22px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, .5);
+            transition: background .2s, transform .2s;
+        }
+
+        #admin-btn:hover {
+            background: rgba(212, 168, 67, .15);
+            transform: scale(1.08);
+        }
+
+        #admin-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 99999;
+            background: rgba(0, 0, 0, .92);
+            overflow-y: auto;
+            padding: 30px 16px;
+        }
+
+        #admin-overlay.open {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .admin-box {
+            background: var(--bg2);
+            border: 1px solid var(--gold);
+            border-radius: 8px;
+            padding: 36px 32px;
+            width: 100%;
+            max-width: 580px;
+            margin: auto;
+        }
+
+        .admin-box h2 {
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--gold);
+            font-size: 1.6rem;
+            margin-bottom: 24px;
+            text-align: center;
+        }
+
+        .a-sec {
+            font-size: 10px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: var(--gold);
+            margin: 22px 0 12px;
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 8px;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin-bottom: 5px;
+        }
+
+        .field input,
+        .field textarea,
+        .field select {
+            width: 100%;
+            background: #0d0a04;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 10px 13px;
+            color: var(--cream);
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: 14px;
+            outline: none;
+            transition: border-color .2s;
+        }
+
+        .field input:focus,
+        .field textarea:focus,
+        .field select:focus {
+            border-color: var(--gold);
+        }
+
+        .field textarea {
+            resize: vertical;
+            min-height: 90px;
+        }
+
+        .field input[type=file] {
+            padding: 7px;
+            cursor: pointer;
+        }
+
+        .field input[type=color] {
+            padding: 4px;
+            height: 40px;
+            cursor: pointer;
+        }
+
+        .color-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .prog {
+            height: 4px;
+            background: var(--border);
+            border-radius: 2px;
+            margin-top: 6px;
+            display: none;
+            overflow: hidden;
+        }
+
+        .prog-inner {
+            height: 100%;
+            background: var(--gold);
+            width: 0%;
+            transition: width .3s;
+        }
+
+        .file-info {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 5px;
+        }
+
+        .prev-wrap {
+            margin-top: 8px;
+            display: none;
+            border-radius: 4px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .prev-wrap img,
+        .prev-wrap video {
+            width: 100%;
+            max-height: 160px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .btn-save {
+            width: 100%;
+            background: linear-gradient(135deg, var(--gold), #9a6f20);
+            color: var(--bg);
+            border: none;
+            border-radius: 4px;
+            padding: 14px;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: .85rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            font-weight: 600;
+            cursor: pointer;
+            margin-top: 16px;
+            transition: opacity .2s;
+        }
+
+        .btn-save:hover {
+            opacity: .88;
+        }
+
+        .btn-close {
+            width: 100%;
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            border-radius: 4px;
+            padding: 11px;
+            font-family: 'Josefin Sans', sans-serif;
+            font-size: .8rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 10px;
+        }
+
+        .save-ok {
+            color: #5dbe6e;
+            text-align: center;
+            font-size: 12px;
+            margin-top: 10px;
+            display: none;
+            letter-spacing: 2px;
+        }
+
+        /* ====== LOGIN ====== */
+        #login-box {
+            display: block;
+        }
+
+        #edit-box {
+            display: none;
+        }
+
+        .login-err {
+            color: #e74c3c;
+            font-size: 12px;
+            text-align: center;
+            margin-top: 8px;
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="particles">
+        <div class="p"
+            style="width: auto; height: auto; left: 49.259%; bottom: -2.22666px; background: transparent; animation-duration: 4.85462s; animation-delay: 3.59223s; border-radius: 0px; font-size: 10.2267px; color: var(--particle2);">
+            ️</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 66.3045%; bottom: -8.87084px; background: transparent; animation-duration: 5.85359s; animation-delay: 1.48312s; border-radius: 0px; font-size: 16.8708px; color: var(--particle1);">
+            ❤</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 7.87481%; bottom: -5.15643px; background: transparent; animation-duration: 6.21889s; animation-delay: 3.1079s; border-radius: 0px; font-size: 13.1564px; color: var(--particle2);">
+            �</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 45.8095%; bottom: -2.15126px; background: transparent; animation-duration: 5.82742s; animation-delay: 2.53678s; border-radius: 0px; font-size: 10.1513px; color: var(--particle3);">
+            ♥</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 24.9286%; bottom: -6.45876px; background: transparent; animation-duration: 4.72478s; animation-delay: 1.70408s; border-radius: 0px; font-size: 14.4588px; color: var(--particle3);">
+            ️</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 52.8562%; bottom: -8.38032px; background: transparent; animation-duration: 4.23611s; animation-delay: 1.94681s; border-radius: 0px; font-size: 16.3803px; color: var(--particle2);">
+            �</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 22.0056%; bottom: -8.23818px; background: transparent; animation-duration: 6.57211s; animation-delay: 2.08971s; border-radius: 0px; font-size: 16.2382px; color: var(--particle1);">
+            ❤</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 8.31563%; bottom: -2.86295px; background: transparent; animation-duration: 6.30066s; animation-delay: 0.419202s; border-radius: 0px; font-size: 10.8629px; color: var(--particle2);">
+            ❤</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 8.85471%; bottom: -8.14487px; background: transparent; animation-duration: 5.33283s; animation-delay: 5.26883s; border-radius: 0px; font-size: 16.1449px; color: var(--particle3);">
+            ️</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 50.6709%; bottom: -7.95111px; background: transparent; animation-duration: 4.23682s; animation-delay: 2.43911s; border-radius: 0px; font-size: 15.9511px; color: var(--particle1);">
+            ❤</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 16.7779%; bottom: -7.56283px; background: transparent; animation-duration: 6.53998s; animation-delay: 2.92292s; border-radius: 0px; font-size: 15.5628px; color: var(--particle2);">
+            �</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 75.2902%; bottom: -5.07261px; background: transparent; animation-duration: 4.28076s; animation-delay: 1.88973s; border-radius: 0px; font-size: 13.0726px; color: var(--particle3);">
+            ♥</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 87.6569%; bottom: -7.44385px; background: transparent; animation-duration: 4.26482s; animation-delay: 2.58808s; border-radius: 0px; font-size: 15.4439px; color: var(--particle2);">
+            ️</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 36.5891%; bottom: -5.34322px; background: transparent; animation-duration: 4.55761s; animation-delay: 0.964496s; border-radius: 0px; font-size: 13.3432px; color: var(--particle1);">
+            ♥</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 80.7503%; bottom: -6.46517px; background: transparent; animation-duration: 5.04997s; animation-delay: 3.65016s; border-radius: 0px; font-size: 14.4652px; color: var(--particle3);">
+            �</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 92.5926%; bottom: -6.89507px; background: transparent; animation-duration: 6.77983s; animation-delay: 3.29848s; border-radius: 0px; font-size: 14.8951px; color: var(--particle3);">
+            �</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 19.4465%; bottom: -8.96093px; background: transparent; animation-duration: 5.99918s; animation-delay: 0.473689s; border-radius: 0px; font-size: 16.9609px; color: var(--particle1);">
+            �</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 51.3228%; bottom: -5.57581px; background: transparent; animation-duration: 5.75504s; animation-delay: 3.10439s; border-radius: 0px; font-size: 13.5758px; color: var(--particle1);">
+            ❤</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 43.8182%; bottom: -7.90656px; background: transparent; animation-duration: 5.21698s; animation-delay: 4.77249s; border-radius: 0px; font-size: 15.9066px; color: var(--particle3);">
+            �</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 1.68961%; bottom: -6.3348px; background: transparent; animation-duration: 5.79203s; animation-delay: 4.87118s; border-radius: 0px; font-size: 14.3348px; color: var(--particle1);">
+            �</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 33.3409%; bottom: -6.01176px; background: transparent; animation-duration: 5.57459s; animation-delay: 2.81492s; border-radius: 0px; font-size: 14.0118px; color: var(--particle2);">
+            �</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 83.6612%; bottom: -6.61316px; background: transparent; animation-duration: 4.94492s; animation-delay: 4.16267s; border-radius: 0px; font-size: 14.6132px; color: var(--particle3);">
+            ❤</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 1.30117%; bottom: -8.30407px; background: transparent; animation-duration: 6.12469s; animation-delay: 4.14617s; border-radius: 0px; font-size: 16.3041px; color: var(--particle3);">
+            ♥</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 45.7477%; bottom: -5.93391px; background: transparent; animation-duration: 4.5735s; animation-delay: 3.96163s; border-radius: 0px; font-size: 13.9339px; color: var(--particle3);">
+            ♥</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 93.9255%; bottom: -3.10573px; background: transparent; animation-duration: 3.54999s; animation-delay: 3.25549s; border-radius: 0px; font-size: 11.1057px; color: var(--particle2);">
+            ️</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 95.1419%; bottom: -3.15951px; background: transparent; animation-duration: 3.69882s; animation-delay: 2.0674s; border-radius: 0px; font-size: 11.1595px; color: var(--particle2);">
+            ️</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 92.2398%; bottom: -8.18368px; background: transparent; animation-duration: 5.55573s; animation-delay: 0.178276s; border-radius: 0px; font-size: 16.1837px; color: var(--particle1);">
+            ️</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 94.0226%; bottom: -2.76261px; background: transparent; animation-duration: 4.97457s; animation-delay: 2.58016s; border-radius: 0px; font-size: 10.7626px; color: var(--particle3);">
+            ❤</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 46.1951%; bottom: -2.88847px; background: transparent; animation-duration: 5.44924s; animation-delay: 5.21553s; border-radius: 0px; font-size: 10.8885px; color: var(--particle2);">
+            ♥</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 33.6978%; bottom: -6.95145px; background: transparent; animation-duration: 4.31721s; animation-delay: 0.988782s; border-radius: 0px; font-size: 14.9515px; color: var(--particle1);">
+            ️</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 72.0556%; bottom: -3.35365px; background: transparent; animation-duration: 4.01741s; animation-delay: 0.302725s; border-radius: 0px; font-size: 11.3536px; color: var(--particle3);">
+            ♥</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 47.4384%; bottom: -2.63208px; background: transparent; animation-duration: 5.39101s; animation-delay: 1.4042s; border-radius: 0px; font-size: 10.6321px; color: var(--particle1);">
+            ♥</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 5.48533%; bottom: -3.93882px; background: transparent; animation-duration: 3.38214s; animation-delay: 1.5005s; border-radius: 0px; font-size: 11.9388px; color: var(--particle1);">
+            ♥</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 39.3685%; bottom: -3.45623px; background: transparent; animation-duration: 3.14529s; animation-delay: 1.81505s; border-radius: 0px; font-size: 11.4562px; color: var(--particle1);">
+            ️</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 34.2905%; bottom: -7.11946px; background: transparent; animation-duration: 6.87963s; animation-delay: 2.16797s; border-radius: 0px; font-size: 15.1195px; color: var(--particle1);">
+            �</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 44.9655%; bottom: -5.28744px; background: transparent; animation-duration: 3.63136s; animation-delay: 1.00405s; border-radius: 0px; font-size: 13.2874px; color: var(--particle2);">
+            �</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 66.4999%; bottom: -6.98895px; background: transparent; animation-duration: 5.10143s; animation-delay: 0.208488s; border-radius: 0px; font-size: 14.989px; color: var(--particle2);">
+            ❤</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 30.2477%; bottom: -8.75688px; background: transparent; animation-duration: 6.68778s; animation-delay: 6.44734s; border-radius: 0px; font-size: 16.7569px; color: var(--particle2);">
+            ️</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 21.454%; bottom: -8.48332px; background: transparent; animation-duration: 6.38197s; animation-delay: 0.801598s; border-radius: 0px; font-size: 16.4833px; color: var(--particle2);">
+            ❤</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 66.9565%; bottom: -7.46362px; background: transparent; animation-duration: 5.16488s; animation-delay: 4.7752s; border-radius: 0px; font-size: 15.4636px; color: var(--particle2);">
+            �</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 60.9489%; bottom: -8.16878px; background: transparent; animation-duration: 5.04462s; animation-delay: 0.829515s; border-radius: 0px; font-size: 16.1688px; color: var(--particle3);">
+            ❤</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 33.1102%; bottom: -5.33142px; background: transparent; animation-duration: 6.88275s; animation-delay: 1.43363s; border-radius: 0px; font-size: 13.3314px; color: var(--particle2);">
+            ♥</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 59.2269%; bottom: -6.70275px; background: transparent; animation-duration: 6.68238s; animation-delay: 1.62266s; border-radius: 0px; font-size: 14.7027px; color: var(--particle3);">
+            ️</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 9.70249%; bottom: -2.67367px; background: transparent; animation-duration: 6.04105s; animation-delay: 1.23053s; border-radius: 0px; font-size: 10.6737px; color: var(--particle1);">
+            �</div>
+        <div class="p"
+            style="width: auto; height: auto; left: 80.0691%; bottom: -8.30631px; background: transparent; animation-duration: 6.28637s; animation-delay: 0.179337s; border-radius: 0px; font-size: 16.3063px; color: var(--particle2);">
+            �</div>
+    </div>
+
+    <!-- ADMIN OVERLAY -->
+    <div id="admin-overlay" class="open">
+        <div class="admin-box">
+
+            <!-- LOGIN -->
+            <div id="login-box" style="display: none;">
+                <h2>⚙️ Administrador</h2>
+                <div class="field"><label>E-mail</label><input type="email" id="l-email" placeholder="seu@email.com">
+                </div>
+                <div class="field"><label>Senha</label><input type="password" id="l-pass" placeholder="••••••••"></div>
+                <button class="btn-save" onclick="doLogin()">Entrar</button>
+                <div class="login-err" id="l-err" style="display: none;">E-mail ou senha incorretos.</div>
+                <button class="btn-close" onclick="closeAdmin()">Cancelar</button>
+            </div>
+
+            <!-- EDIT PANEL -->
+            <div id="edit-box" style="display: block;">
+                <h2>✏️ Editar Site</h2>
+
+                <div class="a-sec">📝 Textos</div>
+                <div class="field"><label>Título</label><input type="text" id="e-title"></div>
+                <div class="field"><label>Subtítulo</label><input type="text" id="e-sub"></div>
+                <div class="field"><label>Legenda da foto</label><input type="text" id="e-cap"></div>
+                <div class="field"><label>Mensagem</label><textarea id="e-msg" rows="5"></textarea></div>
+                <div class="field"><label>Assinatura</label><input type="text" id="e-sig"></div>
+                <div class="field"><label>Rodapé</label><input type="text" id="e-footer"></div>
+                <div class="field"><label>URL do QR Code (vazio = este site)</label><input type="text" id="e-qr"
+                        placeholder="https://..."></div>
+
+                <div class="a-sec">🎨 Cores</div>
+                <div class="color-row">
+                    <div class="field"><label>Fundo principal</label><input type="color" id="c-bg" value="#0e0b06">
+                    </div>
+                    <div class="field"><label>Fundo cards</label><input type="color" id="c-bg2" value="#1a1308"></div>
+                    <div class="field"><label>Dourado principal</label><input type="color" id="c-gold" value="#d4a843">
+                    </div>
+                    <div class="field"><label>Dourado claro</label><input type="color" id="c-gold2" value="#f2cc6e">
+                    </div>
+                    <div class="field"><label>Texto claro</label><input type="color" id="c-cream" value="#f5ead8"></div>
+                    <div class="field"><label>Cor de destaque</label><input type="color" id="c-accent" value="#c0392b">
+                    </div>
+                </div>
+
+                <div class="a-sec">✨ Animações</div>
+                <div class="field">
+                    <label>Estilo de partículas</label>
+                    <select id="e-part">
+                        <option value="dots">Pontos dourados (padrão)</option>
+                        <option value="stars">Estrelas cintilantes</option>
+                        <option value="bubbles">Bolhas coloridas</option>
+                        <option value="hearts">Corações</option>
+                        <option value="none">Sem partículas</option>
+                    </select>
+                </div>
+                <div class="field">
+                    <label>Velocidade da animação</label>
+                    <select id="e-speed">
+                        <option value="slow">Lenta</option>
+                        <option value="normal" selected="">Normal</option>
+                        <option value="fast">Rápida</option>
+                    </select>
+                </div>
+
+                <div class="a-sec">📸 Foto</div>
+                <div class="field">
+                    <label>Nova foto (JPG/PNG/WEBP)</label>
+                    <input type="file" id="e-photo" accept="image/*"
+                        onchange="loadFile('e-photo','prev-photo','img','prog-photo','info-photo')">
+                    <div class="prog" id="prog-photo" style="display: none;">
+                        <div class="prog-inner" id="prog-photo-i" style="width: 100%;"></div>
+                    </div>
+                    <div class="file-info" id="info-photo">✅ foto-COLLAGE.jpg (0.1 MB)</div>
+                    <div class="prev-wrap" id="prev-photo" style="display: block;"><img
+                            src="foto-COLLAGE.jpg"
+                            alt="preview"></div>
+                </div>
+
+                <div class="a-sec">🎵 Música</div>
+                <div class="field"><label>Nome da música</label><input type="text" id="e-song"></div>
+                <div class="field">
+                    <label>Nova música (MP3/OGG/WAV)</label>
+                    <input type="file" id="e-audio" accept="audio/*"
+                        onchange="loadFile('e-audio','prev-audio','audio','prog-audio','info-audio')">
+                    <div class="prog" id="prog-audio" style="display: none;">
+                        <div class="prog-inner" id="prog-audio-i" style="width: 100%;"></div>
+                    </div>
+                    <div class="file-info" id="info-audio">✅ PET SHOP BOYS - Go west.mp3 (11.2 MB)</div>
+                    <div class="prev-wrap" id="prev-audio" style="display: block;"><audio controls=""
+                            style="width:100%;padding:8px;"
+                            src="PET_SHOP_BOYS_-_Go_west.mp3"></audio>
+                    </div>
+                </div>
+
+                <div class="a-sec">🎬 Vídeo (opcional)</div>
+                <div class="field">
+                    <label>Arquivo de vídeo (MP4/WEBM)</label>
+                    <input type="file" id="e-video" accept="video/*"
+                        onchange="loadFile('e-video','prev-video','video','prog-video','info-video')">
+                    <div class="prog" id="prog-video">
+                        <div class="prog-inner" id="prog-video-i"></div>
+                    </div>
+                    <div class="file-info" id="info-video"></div>
+                    <div class="prev-wrap" id="prev-video"><video controls="" style="width:100%;"></video></div>
+                </div>
+                <div class="field"><label>OU link YouTube/Vimeo</label><input type="text" id="e-vurl"
+                        placeholder="https://youtube.com/watch?v=..."></div>
+                <div class="field"><label>Título do vídeo</label><input type="text" id="e-vtitle"
+                        placeholder="Memórias em Vídeo 🎬"></div>
+                <div class="field" style="display:flex;align-items:center;gap:10px;">
+                    <input type="checkbox" id="e-vshow"
+                        style="width:auto;accent-color:var(--gold);width:18px;height:18px;">
+                    <label style="margin:0;font-size:13px;">Mostrar seção de vídeo</label>
+                </div>
+
+                <div class="a-sec">💾 Gerar Novo Site</div>
+                <p style="font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.6;">
+                    ⚠️ Após salvar, um novo arquivo <strong style="color:var(--gold)">index.html</strong> será baixado
+                    automaticamente.<br>
+                    Faça upload desse arquivo no GitHub para atualizar o site online.
+                </p>
+                <button class="btn-save" onclick="generateAndDownload()">💾 Salvar e Baixar index.html</button>
+                <div class="save-ok" id="save-ok" style="display: none;">✅ Arquivo baixado! Faça upload no GitHub.</div>
+                <button class="btn-close" onclick="closeAdmin()">Fechar</button>
+            </div>
+
+        </div>
+    </div>
+
+    <button id="admin-btn" onclick="openAdmin()" title="Editar site">⚙️</button>
+
+    <!-- HERO -->
+    <header class="hero">
+        <div class="hero-badge">✦ homenagem especial ✦</div>
+        <h1 id="s-title">Feliz Aniversário <em id="s-sub">Mãe</em></h1>
+        <p class="hero-sub" id="s-hsub">Com todo amor do mundo</p>
+        <div class="candles">
+            <span class="candle">🕯️</span>
+            <span class="candle">🎂</span>
+            <span class="candle">🕯️</span>
+        </div>
+    </header>
+
+    <div class="div">
+        <div class="div-icon">✦</div>
+    </div>
+
+    <!-- PHOTO -->
+    <section class="photo-wrap">
+        <p class="sec-label">✦ memórias eternas ✦</p>
+        <div class="photo-frame">
+            <img id="s-photo"
+                src="foto-COLLAGE.jpg"
+                alt="Foto especial">
+        </div>
+        <p class="photo-caption" id="s-cap">Momentos que ficam para sempre no coração 💛</p>
+    </section>
+
+    <div class="div">
+        <div class="div-icon">✦</div>
+    </div>
+
+    <!-- VIDEO (hidden by default) -->
+    <section class="video-wrap" id="s-video-wrap" style="display: none;">
+        <p class="sec-label" id="s-vtitle">✦ . ✦</p>
+        <div class="video-frame" id="s-video-box"></div>
+    </section>
+    <div class="div" id="s-video-div" style="display: none;">
+        <div class="div-icon">✦</div>
+    </div>
+
+    <!-- MESSAGE -->
+    <section class="msg-wrap">
+        <p class="sec-label">✦ mensagem do coração ✦</p>
+        <div class="msg-card">
+            <span class="quote">"</span>
+            <p class="msg-text" id="s-msg">Mãe, você é a razão dos nossos sorrisos,
+                o abrigo nos dias difíceis e a alegria nos dias felizes.
+                Cada abraço seu vale mais do que qualquer palavra.</p>
+            <p class="msg-sig" id="s-sig"> Com todo o amor do seu filho 💛</p>
+        </div>
+    </section>
+
+    <div class="div">
+        <div class="div-icon">✦</div>
+    </div>
+
+    <!-- PLAYER -->
+    <section class="player-wrap">
+        <div class="player-card">
+            <p class="player-title">🎵 <span id="s-song">🎵 Música Especial</span></p>
+            <p class="player-sub">nossa música especial</p>
+            <audio id="s-audio" controls="" autoplay="" loop="">
+                <source
+                    src="PET_SHOP_BOYS_-_Go_west.mp3"
+                    type="audio/mpeg">
+            </audio>
+        </div>
+    </section>
+
+    <div class="div">
+        <div class="div-icon">✦</div>
+    </div>
+
+    <!-- QR -->
+    <section class="qr-wrap">
+        <div class="qr-card">
+            <h3>📱 Compartilhar</h3>
+            <p>escaneie para abrir no celular</p>
+            <div id="qrcode" title="https://amadeu2002.github.io/asm/"><canvas width="170" height="170"></canvas><img
+                    style="display: none;"></div>
+            <p id="qr-link">https://amadeu2002.github.io/asm/</p>
+            <button class="share-btn" onclick="shareIt()">🔗 Compartilhar Link</button>
+        </div>
+    </section>
+
+    <footer>
+        <p id="s-footer">Feito com ❤️ para o melhor Mãe do mundo</p>
+    </footer>
+
+    <script>
+        // ===== CREDENTIALS =====
+        const EMAIL = "redefan9@gmail.com";
+        const PASS = "Jomildoamadeu@01";
+
+        // ===== PENDING NEW MEDIA =====
+        const media = { photo: '', audio: '', video: '' };
+
+        // ===== PARTICLES =====
+        function buildParticles(style, speed) {
+            const c = document.getElementById('particles');
+            c.innerHTML = '';
+            if (style === 'none') return;
+            const chars = { dots: '', stars: '★✦✧✨', bubbles: '●◉○', hearts: '♥❤️💛' };
+            const cols = ['var(--particle1)', 'var(--particle2)', 'var(--particle3)'];
+            const count = 45;
+            const speeds = { slow: [10, 18], normal: [6, 12], fast: [3, 7] };
+            const [smin, smax] = speeds[speed] || speeds.normal;
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                el.className = 'p';
+                const sz = Math.random() * 7 + 2;
+                const dur = Math.random() * (smax - smin) + smin;
+                el.style.cssText = `
+      width:${sz}px;height:${sz}px;
+      left:${Math.random() * 100}%;
+      bottom:-${sz}px;
+      background:${cols[Math.floor(Math.random() * cols.length)]};
+      animation-duration:${dur}s;
+      animation-delay:${Math.random() * dur}s;
+      border-radius:${style === 'hearts' ? '0' : style === 'stars' ? '0' : '50%'};
+    `;
+                if (style === 'stars' || style === 'hearts') {
+                    el.style.background = 'transparent';
+                    el.style.width = 'auto'; el.style.height = 'auto'; el.style.fontSize = `${sz + 8}px`;
+                    el.style.color = cols[Math.floor(Math.random() * cols.length)];
+                    const pool = chars[style].split('');
+                    el.textContent = pool[Math.floor(Math.random() * pool.length)] || '★';
+                }
+                c.appendChild(el);
+            }
+        }
+
+        // ===== QR =====
+        let qrInst = null;
+        function buildQR(url) {
+            const el = document.getElementById('qrcode');
+            el.innerHTML = '';
+            qrInst = new QRCode(el, { text: url, width: 170, height: 170, colorDark: '#1a1308', colorLight: '#ffffff', correctLevel: QRCode.CorrectLevel.H });
+            document.getElementById('qr-link').textContent = url;
+        }
+        function shareIt() {
+            const url = document.getElementById('qr-link').textContent || location.href;
+            if (navigator.share) navigator.share({ title: document.getElementById('s-title').textContent, url });
+            else navigator.clipboard.writeText(url).then(() => alert('Link copiado! ✅'));
+        }
+
+        // ===== ADMIN =====
+        function openAdmin() { document.getElementById('admin-overlay').classList.add('open'); }
+        function closeAdmin() {
+            document.getElementById('admin-overlay').classList.remove('open');
+            document.getElementById('login-box').style.display = 'block';
+            document.getElementById('edit-box').style.display = 'none';
+            document.getElementById('l-err').style.display = 'none';
+        }
+        function doLogin() {
+            const em = document.getElementById('l-email').value.trim();
+            const pw = document.getElementById('l-pass').value;
+            if (em === EMAIL && pw === PASS) {
+                document.getElementById('login-box').style.display = 'none';
+                document.getElementById('edit-box').style.display = 'block';
+                populateFields();
+            } else {
+                document.getElementById('l-err').style.display = 'block';
+            }
+        }
+        function populateFields() {
+            document.getElementById('e-title').value = document.getElementById('s-title').childNodes[0].textContent.trim();
+            document.getElementById('e-sub').value = document.getElementById('s-sub').textContent;
+            document.getElementById('e-cap').value = document.getElementById('s-cap').textContent;
+            document.getElementById('e-msg').value = document.getElementById('s-msg').textContent;
+            document.getElementById('e-sig').value = document.getElementById('s-sig').textContent;
+            document.getElementById('e-footer').value = document.getElementById('s-footer').textContent;
+            document.getElementById('e-song').value = document.getElementById('s-song').textContent;
+        }
+
+        // ===== FILE LOADER =====
+        function loadFile(inputId, prevId, type, progId, infoId) {
+            const file = document.getElementById(inputId).files[0];
+            if (!file) return;
+            const mb = (file.size / 1024 / 1024).toFixed(1);
+            document.getElementById(infoId).textContent = `📁 ${file.name} (${mb} MB) — carregando...`;
+            const prog = document.getElementById(progId);
+            const inner = document.getElementById(progId + '-i');
+            if (prog) { prog.style.display = 'block'; inner.style.width = '0%'; }
+            const prev = document.getElementById(prevId);
+            prev.style.display = 'none';
+            const reader = new FileReader();
+            reader.onprogress = e => { if (e.lengthComputable && inner) inner.style.width = (e.loaded / e.total * 100) + '%'; };
+            reader.onload = e => {
+                const data = e.target.result;
+                if (type === 'img') { media.photo = data; prev.style.display = 'block'; prev.querySelector('img').src = data; }
+                else if (type === 'audio') { media.audio = data; prev.style.display = 'block'; const a = prev.querySelector('audio'); a.src = data; a.load(); }
+                else if (type === 'video') { media.video = data; prev.style.display = 'block'; const v = prev.querySelector('video'); v.src = data; v.load(); }
+                if (prog) prog.style.display = 'none';
+                document.getElementById(infoId).textContent = `✅ ${file.name} (${mb} MB)`;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // ===== GENERATE & DOWNLOAD =====
+        function generateAndDownload() {
+            // Read current page HTML
+            let html = document.documentElement.outerHTML;
+
+            // 1. TEXTS
+            const title = document.getElementById('e-title').value || 'Feliz Aniversário';
+            const sub = document.getElementById('e-sub').value || 'Pai!';
+            const cap = document.getElementById('e-cap').value;
+            const msg = document.getElementById('e-msg').value;
+            const sig = document.getElementById('e-sig').value;
+            const footer = document.getElementById('e-footer').value;
+            const song = document.getElementById('e-song').value;
+            const qrurl = document.getElementById('e-qr').value;
+            const vtitle = document.getElementById('e-vtitle').value || 'Memórias em Vídeo 🎬';
+            const vurl = document.getElementById('e-vurl').value;
+            const vshow = document.getElementById('e-vshow').checked;
+
+            // 2. COLORS
+            const colors = {
+                '--bg': document.getElementById('c-bg').value,
+                '--bg2': document.getElementById('c-bg2').value,
+                '--gold': document.getElementById('c-gold').value,
+                '--gold2': document.getElementById('c-gold2').value,
+                '--cream': document.getElementById('c-cream').value,
+                '--accent': document.getElementById('c-accent').value,
+            };
+
+            // 3. ANIMATION settings
+            const partStyle = document.getElementById('e-part').value;
+            const partSpeed = document.getElementById('e-speed').value;
+
+            // Build new HTML by replacing content in the current document clone
+            // We'll do text replacements on the live page then serialize
+            // Apply texts to page first
+            const titleEl = document.getElementById('s-title');
+            titleEl.childNodes[0].textContent = title + ' ';
+            document.getElementById('s-sub').textContent = sub;
+            document.getElementById('s-cap').textContent = cap;
+            document.getElementById('s-msg').textContent = msg;
+            document.getElementById('s-sig').textContent = sig;
+            document.getElementById('s-footer').textContent = footer;
+            document.getElementById('s-song').textContent = song;
+            document.getElementById('page-title').textContent = title + ' ' + sub;
+
+            // Apply colors to :root
+            const root = document.documentElement;
+            for (const [k, v] of Object.entries(colors)) root.style.setProperty(k, v);
+
+            // Apply media if new ones loaded
+            if (media.photo) document.getElementById('s-photo').src = media.photo;
+            if (media.audio) {
+                const aud = document.getElementById('s-audio');
+                aud.innerHTML = `<source src="${media.audio}" type="audio/mpeg">`;
+                aud.load();
+            }
+
+            // Video section
+            const vwrap = document.getElementById('s-video-wrap');
+            const vdiv = document.getElementById('s-video-div');
+            const vbox = document.getElementById('s-video-box');
+            const vtitleEl = document.getElementById('s-vtitle');
+            vtitleEl.textContent = '✦ ' + vtitle.toLowerCase() + ' ✦';
+            if (vshow) {
+                vwrap.style.display = 'block'; vdiv.style.display = 'flex';
+                vbox.innerHTML = '';
+                if (media.video) {
+                    vbox.innerHTML = `<video controls style="width:100%;max-height:440px;background:#000;"><source src="${media.video}"></video>`;
+                } else if (vurl) {
+                    let embed = vurl;
+                    const yt = vurl.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]+)/);
+                    const vi = vurl.match(/vimeo\.com\/(\d+)/);
+                    if (yt) embed = `https://www.youtube.com/embed/${yt[1]}?rel=0`;
+                    else if (vi) embed = `https://player.vimeo.com/video/${vi[1]}`;
+                    vbox.innerHTML = `<iframe src="${embed}" allowfullscreen style="width:100%;height:400px;border:none;"></iframe>`;
+                }
+            } else { vwrap.style.display = 'none'; vdiv.style.display = 'none'; }
+
+            // QR URL
+            const finalQR = qrurl || location.href;
+            buildQR(finalQR);
+
+            // Rebuild particles with new settings
+            buildParticles('hearts', 'fast');
+
+            // Update particle init call in the script
+            // We'll serialize the page now
+            // Apply inline CSS vars so they're baked in
+            let newHtml = document.documentElement.outerHTML;
+
+            // Replace the :root CSS vars block with the new color values
+            const colorBlock = Object.entries(colors).map(([k, v]) => `  ${k}: ${v};`).join('\n');
+            newHtml = newHtml.replace(
+                /(\/\* ====== EDIT THESE VARIABLES.*?\*\/\n:root \{)[\s\S]*?(\})/,
+                `$1\n${colorBlock}\n$2`
+            );
+
+            // Update particle/speed defaults in buildParticles initial call
+            newHtml = newHtml.replace(
+                /buildParticles\([^)]*\);/,
+                `buildParticles('${partStyle}','${partSpeed}');`
+            );
+
+            // Add DOCTYPE
+            newHtml = '<!DOCTYPE html>\n' + newHtml;
+
+            // Download
+            const blob = new Blob([newHtml], { type: 'text/html;charset=utf-8' });
+            const a = document.createElement('a');
+            a.href = URL.createObjectURL(blob);
+            a.download = 'index.html';
+            a.click();
+            URL.revokeObjectURL(a.href);
+
+            const ok = document.getElementById('save-ok');
+            ok.style.display = 'block';
+            setTimeout(() => ok.style.display = 'none', 6000);
+        }
+
+        // ===== INIT =====
+        buildParticles('dots', 'normal');
+        buildQR(location.href);
+    </script>
+
+</body>
+
+</html>
